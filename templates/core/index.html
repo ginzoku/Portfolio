@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}プロフィール — ポートフォリオ{% endblock %}
+
+{% block content %}
+  <div id="profile" class="mb-4">
+    <div class="card text-center">
+      <div class="card-body">
+        <img src="{{ profile.avatar }}" class="rounded-circle mb-3" style="width:160px;height:160px;object-fit:cover;" alt="avatar" />
+        <h3 class="card-title">{{ profile.name }}</h3>
+        <p class="card-text">{{ profile.bio }}</p>
+        <a class="btn btn-outline-primary" href="{% url 'post_list' %}">ブログへ</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="portfolio">
+    <h3 class="mb-3">ポートフォリオ</h3>
+    <div class="row">
+      {% for item in portfolio_items %}
+        <div class="col-12 col-md-6 mb-4">
+          <div class="card h-100">
+            <img src="{{ item.image }}" class="card-img-top" style="height:320px;object-fit:cover;" alt="{{ item.title }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ item.title }}</h5>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  
+  <div id="works" class="mt-5">
+    <h3 class="mb-3">制作実績</h3>
+    <div class="row">
+      {% for item in portfolio_items|slice:":4" %}
+        <div class="col-12 col-md-6 mb-4">
+          <div class="card h-100">
+            <div class="row g-0 align-items-center">
+              <div class="col-5">
+                <img src="{{ item.image }}" alt="{{ item.title }}" style="width:100%;height:140px;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem;">
+              </div>
+              <div class="col-7">
+                <div class="card-body py-3">
+                  <h5 class="card-title mb-1">{{ item.title }}</h5>
+                  <p class="card-text text-muted small mb-0">{{ item.summary|default:'作品の簡単な説明が入ります。' }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  
+  <div id="contact" class="mt-5 mb-5">
+    <h3 class="mb-3">お問い合わせ</h3>
+    <div class="row">
+      <div class="col-12 col-md-8">
+        <div class="card">
+          <div class="card-body">
+            <p class="text-muted">仮フォーム — 実稼働時はバックエンド処理を接続してください。</p>
+            <form action="#" method="post">
+              <div class="mb-3">
+                <label class="form-label">お名前</label>
+                <input class="form-control" type="text" placeholder="山田 太郎">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">メールアドレス</label>
+                <input class="form-control" type="email" placeholder="you@example.com">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">内容</label>
+                <textarea class="form-control" rows="4" placeholder="お問い合わせ内容を入力してください"></textarea>
+              </div>
+              <button type="button" class="btn btn-primary" disabled>送信（仮）</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

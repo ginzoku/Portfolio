@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} — ブログ{% endblock %}
+
+{% block content %}
+  <p><a href="{% url 'post_list' %}" class="text-decoration-none">&larr; 一覧へ戻る</a></p>
+  <h1 class="h2">{{ post.title }}</h1>
+  <div class="text-muted mb-3">{{ post.created|date:"Y-m-d H:i" }}</div>
+  {% if post.image %}
+    <div class="mb-3 text-center">
+      <img src="{{ post.image.url }}" class="img-fluid rounded" style="max-height:480px;" alt="post image">
+    </div>
+  {% endif %}
+  <div class="card">
+    <div class="card-body">{{ post.body|markdownify }}</div>
+  </div>
+  <div class="mt-3">
+    <a class="btn btn-secondary btn-sm" href="{% url 'post_edit' slug=post.slug %}">編集</a>
+    <a class="btn btn-danger btn-sm" href="{% url 'post_delete' slug=post.slug %}">削除</a>
+  </div>
+  {% if post.tags.exists %}
+    <div class="mt-3">
+      <strong>タグ:</strong>
+      {% for t in post.tags.all %}
+        <a href="?tag={{ t.name }}" class="badge bg-secondary text-decoration-none">{{ t.name }}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}
