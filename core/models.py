@@ -28,6 +28,7 @@ class Tag(models.Model):
 class Portfolio(models.Model):
     title = models.CharField(max_length=200)
     image = models.ImageField(upload_to='portfolio/', blank=True, null=True)
+    link = models.URLField('外部リンク', max_length=500, blank=True)
     summary = models.TextField(blank=True)
     created = models.DateTimeField(auto_now_add=True)
 
@@ -67,3 +68,19 @@ class Profile(models.Model):
 
     def __str__(self):
         return self.name or 'プロフィール'
+
+
+class Doujinshi(models.Model):
+    title = models.CharField('タイトル', max_length=200)
+    cover = models.ImageField('表紙画像', upload_to='doujin/', blank=True, null=True)
+    link = models.URLField('外部リンク', max_length=500, blank=True)
+    summary = models.TextField('説明', blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = '同人誌'
+        verbose_name_plural = '同人誌'
+        ordering = ['-created']
+
+    def __str__(self):
+        return self.title

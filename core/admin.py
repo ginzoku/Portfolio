@@ -12,7 +12,7 @@ from .models import Portfolio
 
 @admin.register(Portfolio)
 class PortfolioAdmin(admin.ModelAdmin):
-    list_display = ('title', 'created')
+    list_display = ('title', 'created', 'link')
     search_fields = ('title', 'summary')
     
 from .models import Work
@@ -30,3 +30,11 @@ from .models import Profile
 class ProfileAdmin(admin.ModelAdmin):
     list_display = ('__str__', 'updated')
     readonly_fields = ('updated',)
+
+from .models import Doujinshi
+
+
+@admin.register(Doujinshi)
+class DoujinshiAdmin(admin.ModelAdmin):
+    list_display = ('title', 'created', 'link')
+    search_fields = ('title', 'summary')

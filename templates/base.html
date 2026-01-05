@@ -40,10 +40,42 @@
     /* 制作実績の要約を読みやすく：やや明るめのグレーにする */
     #works .card .card-text.text-muted{color:rgba(255,255,255,0.72) !important}
     /* Main content horizontal padding */
-    .content-pad{padding-left:8rem;padding-right:4rem}
+    .content-pad{padding-left:4rem;padding-right:4rem}
     @media (max-width:767.98px){
       .content-pad{padding-left:1rem;padding-right:1rem}
     }
+    /* Portfolio hover overlay */
+    .portfolio-item .ratio{position:relative;overflow:hidden}
+    .portfolio-item .overlay{
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;
+      color:#fff;background:rgba(0,0,0,0);opacity:0;transition:background .18s ease,opacity .18s ease;
+      text-align:center
+    }
+    .portfolio-item .overlay .summary{max-height:100%;overflow:auto}
+    .portfolio-item:hover .overlay{background:rgba(0,0,0,0.64);opacity:1}
+    /* B5 用のアスペクト比（88:125 ≒ 176mm:250mm） */
+    .ratio-b5{aspect-ratio:88/125}
+    /* 同人誌スライダー */
+    /* Scroll-snap slider: allow horizontal scroll with a visible peek of next item */
+    .doujin-slider-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 1rem;padding-right:2rem;scrollbar-width:none;-ms-overflow-style:none}
+    /* Hide native scrollbars but preserve scrolling via wheel/trackpad/touch */
+    .doujin-slider-viewport::-webkit-scrollbar{height:0;display:none}
+    .doujin-slider{gap:0.75rem;display:flex;flex-wrap:nowrap}
+    /* slider controls removed — using scroll-snap and wheel/keyboard navigation */
+    /* 1行に6枚表示する幅を計算して割り当てる。gap を考慮して 6 分割する */
+    .doujin-item{flex:0 0 calc((100% - (5 * 0.75rem)) / 6);max-width:calc((100% - (5 * 0.75rem)) / 6)}
+    @media (max-width:991.98px){
+      /* タブレット以下は1行に4枚表示 */
+      .doujin-item{flex:0 0 calc((100% - (3 * 0.5rem)) / 4);max-width:calc((100% - (3 * 0.5rem)) / 4)}
+    }
+    @media (max-width:767.98px){
+      /* スマホは1行に3枚表示（少し小さめ） */
+      .doujin-item{flex:0 0 calc((100% - (2 * 0.5rem)) / 3);max-width:calc((100% - (2 * 0.5rem)) / 3)}
+    }
+    .doujin-item .card{border-radius:.5rem}
+    .doujin-item .ratio-b5{border-radius:.25rem 0.25rem 0 0;overflow:hidden}
+    .doujin-slider-viewport .doujin-slider img{display:block}
+    .doujin-item{scroll-snap-align:start}
     .navbar-brand,.nav-link{color:#fff!important}
     .page-link{background:#171717;color:#ddd;border-color:rgba(255,255,255,0.05)}
     .pagination .active .page-link{background-color:#303033;border-color:#303033}
@@ -87,13 +119,14 @@
       <ul class="nav">
         <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#profile">プロフィール</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#portfolio">ポートフォリオ</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#doujin">同人誌</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#works">制作実績</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#contact">お問い合わせ</a></li>
       </ul>
     </div>
   </div>
 
-  <main class="container-fluid">
+  <main class="container">
     <div class="row">
       <div class="col-12 content-pad">
         {% block content %}{% endblock %}
@@ -155,6 +188,41 @@
       // handle load with hash and history changes
       window.addEventListener('DOMContentLoaded', function(){ if(location.hash) setTimeout(()=>scrollToHash(location.hash),50); });
       window.addEventListener('hashchange', function(){ scrollToHash(location.hash); });
+    })();
+  </script>
+  <script>
+    // Doujinshi slider: CSS Scroll Snap + wheel-to-horizontal + keyboard support
+    (function(){
+      function initDoujinSnap(){
+        const viewport = document.querySelector('.doujin-slider-viewport');
+        const track = document.querySelector('.doujin-slider');
+        if(!viewport || !track) return;
+        // smooth programmatic scrolling
+        track.style.scrollBehavior = 'smooth';
+
+        // wheel -> horizontal scroll (only when overflow exists)
+        viewport.addEventListener('wheel', function(e){
+          if(viewport.scrollWidth <= viewport.clientWidth) return; // no horizontal scroll possible
+          // prefer vertical-to-horizontal translation for natural wheel on tracks
+          if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+            e.preventDefault();
+            viewport.scrollLeft += e.deltaY;
+          }
+        }, {passive:false});
+
+        // keyboard navigation (left/right arrows)
+        viewport.tabIndex = 0;
+        viewport.addEventListener('keydown', function(e){
+          if(e.key === 'ArrowLeft'){
+            e.preventDefault();
+            viewport.scrollBy({left: - (viewport.clientWidth / 6), behavior:'smooth'});
+          } else if(e.key === 'ArrowRight'){
+            e.preventDefault();
+            viewport.scrollBy({left: (viewport.clientWidth / 6), behavior:'smooth'});
+          }
+        });
+      }
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDoujinSnap); else initDoujinSnap();
     })();
   </script>
 </body>

@@ -23,8 +23,18 @@
             <div class="ratio ratio-1x1">
               {% if item.image %}
                 <img src="{{ item.image }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;">
+                {% if item.link %}
+                  <a href="{{ item.link }}" class="overlay"><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></a>
+                {% else %}
+                  <div class="overlay"><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></div>
+                {% endif %}
               {% else %}
                 <img src="https://picsum.photos/seed/portfolio{{ forloop.counter }}/600/600" alt="仮画像" style="width:100%;height:100%;object-fit:cover;">
+                {% if item.link %}
+                  <a href="{{ item.link }}" class="overlay"><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></a>
+                {% else %}
+                  <div class="overlay"><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></div>
+                {% endif %}
               {% endif %}
             </div>
             <div class="card-body py-2 text-center">
@@ -36,7 +46,47 @@
     </div>
   </div>
   
-  <div id="works" class="mt-5">
+  <div id="doujin" class="mt-5">
+    <h3 class="mb-3">同人誌</h3>
+    <div>
+      <div class="doujin-slider-viewport">
+        <div class="doujin-slider d-flex">
+          {% for item in doujins %}
+            <div class="doujin-item mb-0">
+              <div class="card h-100 portfolio-item">
+                <div class="ratio ratio-b5">
+                  {% if item.cover %}
+                    <img src="{{ item.cover }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;">
+                    {% if item.link %}
+                      <a href="{{ item.link }}" class="overlay"><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></a>
+                    {% else %}
+                      <div class="overlay"><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></div>
+                    {% endif %}
+                  {% else %}
+                    <img src="https://picsum.photos/seed/doujin{{ forloop.counter }}/440/625" alt="仮表紙" style="width:100%;height:100%;object-fit:cover;">
+                    {% if item.link %}
+                      <a href="{{ item.link }}" class="overlay"><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></a>
+                    {% else %}
+                      <div class="overlay"><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></div>
+                    {% endif %}
+                  {% endif %}
+                </div>
+                <div class="card-body py-2 text-center small">
+                  {% if item.link %}
+                    <a href="{{ item.link }}" class="stretched-link text-decoration-none text-reset"><div class="card-title mb-0">{{ item.title }}</div></a>
+                  {% else %}
+                    <div class="card-title mb-0">{{ item.title }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div id="works" class="mt-5">
     <h3 class="mb-3">制作実績</h3>
     <div class="row">
       {% for item in works %}
@@ -53,7 +103,7 @@
               <div class="col-12 col-md-8">
                 <div class="card-body py-3">
                   <h5 class="card-title mb-1">{{ item.title|default:'作品タイトル' }}</h5>
-                  <p class="card-text text-muted small mb-0">{{ item.summary|default:'作品の簡単な説明が入ります。' }}</p>
+                  <p class="card-text text-muted small mb-0">{{ item.summary|default:'作品の簡単な説明が入ります。'|linebreaksbr }}</p>
                 </div>
               </div>
             </div>
@@ -62,6 +112,7 @@
       {% endfor %}
     </div>
   </div>
+  
   
   <div id="contact" class="mt-5 mb-5">
     <h3 class="mb-3">お問い合わせ</h3>

@@ -48,7 +48,7 @@ def index(request):
     if portfolio_qs.exists():
         for p in portfolio_qs:
             img = p.image.url if p.image else ''
-            portfolio_items.append({'title': p.title, 'image': img, 'summary': p.summary})
+            portfolio_items.append({'title': p.title, 'image': img, 'summary': p.summary, 'link': p.link or ''})
     else:
         portfolio_items = [
             {'title': '作品 A', 'image': 'https://via.placeholder.com/600x400?text=作品+A'},
@@ -65,7 +65,17 @@ def index(request):
             works.append({'title': w.title, 'image': img, 'summary': w.summary})
     else:
         works = portfolio_items[:4]
-    return render(request, 'core/index.html', {'profile': profile, 'portfolio_items': portfolio_items, 'works': works})
+    # 同人誌（Doujinshi）を取得
+    from .models import Doujinshi
+    doujin_qs = Doujinshi.objects.order_by('-created')[:8]
+    doujins = []
+    if doujin_qs.exists():
+        for d in doujin_qs:
+            img = d.cover.url if d.cover else ''
+            doujins.append({'title': d.title, 'cover': img, 'summary': d.summary, 'link': d.link or ''})
+    else:
+        doujins = []
+    return render(request, 'core/index.html', {'profile': profile, 'portfolio_items': portfolio_items, 'works': works, 'doujins': doujins})
 
 
 def post_detail(request, slug):
