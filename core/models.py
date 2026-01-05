@@ -23,3 +23,47 @@ class Tag(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Portfolio(models.Model):
+    title = models.CharField(max_length=200)
+    image = models.ImageField(upload_to='portfolio/', blank=True, null=True)
+    summary = models.TextField(blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created']
+        verbose_name = 'ポートフォリオ'
+        verbose_name_plural = 'ポートフォリオ'
+
+    def __str__(self):
+        return self.title
+
+
+class Work(models.Model):
+    title = models.CharField(max_length=200)
+    image = models.ImageField(upload_to='works/', blank=True, null=True)
+    summary = models.TextField(blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created']
+        verbose_name = '制作実績'
+        verbose_name_plural = '制作実績'
+
+    def __str__(self):
+        return self.title
+
+
+class Profile(models.Model):
+    name = models.CharField('名前', max_length=150, blank=True)
+    bio = models.TextField('自己紹介', blank=True)
+    avatar = models.ImageField('アバター', upload_to='avatars/', blank=True, null=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'プロフィール'
+        verbose_name_plural = 'プロフィール'
+
+    def __str__(self):
+        return self.name or 'プロフィール'

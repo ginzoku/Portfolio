@@ -37,16 +37,24 @@
     @media (max-width:767.98px){
       .secondary-nav .nav{flex-wrap:wrap}
     }
+    /* 制作実績の要約を読みやすく：やや明るめのグレーにする */
+    #works .card .card-text.text-muted{color:rgba(255,255,255,0.72) !important}
+    /* Main content horizontal padding */
+    .content-pad{padding-left:8rem;padding-right:4rem}
+    @media (max-width:767.98px){
+      .content-pad{padding-left:1rem;padding-right:1rem}
+    }
     .navbar-brand,.nav-link{color:#fff!important}
     .page-link{background:#171717;color:#ddd;border-color:rgba(255,255,255,0.05)}
     .pagination .active .page-link{background-color:#303033;border-color:#303033}
     .badge.bg-light{background-color:rgba(255,255,255,0.06);color:#e6e6e6}
     img{max-width:100%}
     /* 制作実績カードをやや縦長にしてサムネイルを拡張 */
-    #works .card .col-5 img{height:200px;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem}
+    /* Left column becomes 4 of 12 on md+ screens (4:8 ratio) */
+    #works .card .col-md-4 img{height:200px;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem}
     #works .card{min-height:180px}
     @media (max-width:767.98px){
-      #works .card .col-5 img{height:140px}
+      #works .card .col-md-4 img{height:140px}
       #works .card{min-height:140px}
     }
     /* Prevent anchored headings from being hidden under sticky navs */
@@ -87,7 +95,7 @@
 
   <main class="container-fluid">
     <div class="row">
-      <div class="col-12 px-5">
+      <div class="col-12 content-pad">
         {% block content %}{% endblock %}
       </div>
     </div>

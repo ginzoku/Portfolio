@@ -5,10 +5,10 @@
 {% block content %}
   <div id="profile" class="mb-4">
     <div class="card text-center">
-      <div class="card-body">
+        <div class="card-body">
         <img src="{{ profile.avatar }}" class="rounded-circle mb-3" style="width:160px;height:160px;object-fit:cover;" alt="avatar" />
         <h3 class="card-title">{{ profile.name }}</h3>
-        <p class="card-text">{{ profile.bio }}</p>
+        <p class="card-text">{{ profile.bio|linebreaksbr }}</p>
         <a class="btn btn-outline-primary" href="{% url 'post_list' %}">ブログへ</a>
       </div>
     </div>
@@ -18,11 +18,17 @@
     <h3 class="mb-3">ポートフォリオ</h3>
     <div class="row">
       {% for item in portfolio_items %}
-        <div class="col-12 col-md-6 mb-4">
-          <div class="card h-100">
-            <img src="{{ item.image }}" class="card-img-top" style="height:320px;object-fit:cover;" alt="{{ item.title }}">
-            <div class="card-body">
-              <h5 class="card-title">{{ item.title }}</h5>
+        <div class="col-6 col-md-3 mb-4">
+          <div class="card h-100 portfolio-item">
+            <div class="ratio ratio-1x1">
+              {% if item.image %}
+                <img src="{{ item.image }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;">
+              {% else %}
+                <img src="https://picsum.photos/seed/portfolio{{ forloop.counter }}/600/600" alt="仮画像" style="width:100%;height:100%;object-fit:cover;">
+              {% endif %}
+            </div>
+            <div class="card-body py-2 text-center">
+              <h6 class="card-title mb-0">{{ item.title }}</h6>
             </div>
           </div>
         </div>
@@ -33,16 +39,20 @@
   <div id="works" class="mt-5">
     <h3 class="mb-3">制作実績</h3>
     <div class="row">
-      {% for item in portfolio_items|slice:":4" %}
+      {% for item in works %}
         <div class="col-12 col-md-6 mb-4">
           <div class="card h-100">
             <div class="row g-0 align-items-center">
-              <div class="col-5">
-                <img src="{{ item.image }}" alt="{{ item.title }}" style="width:100%;height:140px;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem;">
+              <div class="col-12 col-md-4">
+                {% if item.image %}
+                  <img src="{{ item.image }}" alt="{{ item.title|default:'作品画像' }}" style="width:100%;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem;">
+                {% else %}
+                  <img src="https://picsum.photos/seed/work{{ forloop.counter }}/600/400" alt="仮画像" style="width:100%;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem;">
+                {% endif %}
               </div>
-              <div class="col-7">
+              <div class="col-12 col-md-8">
                 <div class="card-body py-3">
-                  <h5 class="card-title mb-1">{{ item.title }}</h5>
+                  <h5 class="card-title mb-1">{{ item.title|default:'作品タイトル' }}</h5>
                   <p class="card-text text-muted small mb-0">{{ item.summary|default:'作品の簡単な説明が入ります。' }}</p>
                 </div>
               </div>

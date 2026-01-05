@@ -33,19 +33,39 @@ def post_list(request):
 
 
 def index(request):
-    # Profile + portfolio placeholder for homepage
-    portfolio_items = [
-        {'title': '作品 A', 'image': 'https://via.placeholder.com/600x400?text=作品+A'},
-        {'title': '作品 B', 'image': 'https://via.placeholder.com/600x400?text=作品+B'},
-        {'title': '作品 C', 'image': 'https://via.placeholder.com/600x400?text=作品+C'},
-        {'title': '作品 D', 'image': 'https://via.placeholder.com/600x400?text=作品+D'},
-    ]
-    profile = {
-        'name': 'あなたの名前',
-        'bio': 'ここに簡単なプロフィール文を入れてください。作家、イラストレーター、デザイナー等の紹介。',
-        'avatar': 'https://via.placeholder.com/160?text=Avatar'
-    }
-    return render(request, 'core/index.html', {'profile': profile, 'portfolio_items': portfolio_items})
+    # Profile + portfolio items (Portfolio) and works (Work) from DB
+    from .models import Portfolio, Work, Profile
+    # profile: use first Profile entry if exists
+    profile_obj = Profile.objects.first()
+    if profile_obj:
+        avatar = profile_obj.avatar.url if profile_obj.avatar else ''
+        profile = {'name': profile_obj.name or 'あなたの名前', 'bio': profile_obj.bio or 'ここに簡単なプロフィール文を入れてください。', 'avatar': avatar}
+    else:
+        profile = {'name': 'あなたの名前', 'bio': 'ここに簡単なプロフィール文を入れてください。', 'avatar': 'https://via.placeholder.com/160?text=Avatar'}
+
+    portfolio_qs = Portfolio.objects.order_by('-created')[:8]
+    portfolio_items = []
+    if portfolio_qs.exists():
+        for p in portfolio_qs:
+            img = p.image.url if p.image else ''
+            portfolio_items.append({'title': p.title, 'image': img, 'summary': p.summary})
+    else:
+        portfolio_items = [
+            {'title': '作品 A', 'image': 'https://via.placeholder.com/600x400?text=作品+A'},
+            {'title': '作品 B', 'image': 'https://via.placeholder.com/600x400?text=作品+B'},
+            {'title': '作品 C', 'image': 'https://via.placeholder.com/600x400?text=作品+C'},
+            {'title': '作品 D', 'image': 'https://via.placeholder.com/600x400?text=作品+D'},
+        ]
+
+    works_qs = Work.objects.order_by('-created')[:4]
+    works = []
+    if works_qs.exists():
+        for w in works_qs:
+            img = w.image.url if w.image else ''
+            works.append({'title': w.title, 'image': img, 'summary': w.summary})
+    else:
+        works = portfolio_items[:4]
+    return render(request, 'core/index.html', {'profile': profile, 'portfolio_items': portfolio_items, 'works': works})
 
 
 def post_detail(request, slug):
