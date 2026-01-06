@@ -120,21 +120,25 @@
       <div class="col-12 col-md-8">
         <div class="card">
           <div class="card-body">
-            <p class="text-muted">仮フォーム — 実稼働時はバックエンド処理を接続してください。</p>
-            <form action="#" method="post">
-              <div class="mb-3">
-                <label class="form-label">お名前</label>
-                <input class="form-control" type="text" placeholder="山田 太郎">
+            <p class="text-muted">簡易フォーム（仮） — 実稼働時はバックエンドを接続してください。</p>
+            <form action="#" method="post" class="form-compact">
+              <div class="row g-2">
+                <div class="col-12 col-md-6">
+                  <label class="form-label small">お名前</label>
+                  <input class="form-control form-control-sm" type="text" placeholder="山田 太郎">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label small">メールアドレス</label>
+                  <input class="form-control form-control-sm" type="email" placeholder="you@example.com">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small">内容</label>
+                  <textarea class="form-control form-control-sm" rows="3" placeholder="お問い合わせ内容を入力してください"></textarea>
+                </div>
+                <div class="col-12 text-end">
+                  <button type="button" class="btn btn-primary btn-sm" disabled>送信（仮）</button>
+                </div>
               </div>
-              <div class="mb-3">
-                <label class="form-label">メールアドレス</label>
-                <input class="form-control" type="email" placeholder="you@example.com">
-              </div>
-              <div class="mb-3">
-                <label class="form-label">内容</label>
-                <textarea class="form-control" rows="4" placeholder="お問い合わせ内容を入力してください"></textarea>
-              </div>
-              <button type="button" class="btn btn-primary" disabled>送信（仮）</button>
             </form>
           </div>
         </div>

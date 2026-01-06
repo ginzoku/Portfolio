@@ -27,7 +27,7 @@
     .list-group-item{background-color:transparent;color:inherit;border:none}
     .list-group-item-action:hover{background-color:rgba(255,255,255,0.02)}
     /* Secondary horizontal menu (top) styles — left sidebar removed */
-    .secondary-nav{border-bottom:1px solid rgba(255,255,255,0.04);background:transparent}
+    .secondary-nav{border-bottom:1px solid rgba(255,255,255,0.04);background-color:rgba(80,80,80,0.95)}
     /* Sticky under the main navbar */
     /* Make the secondary nav stick to the viewport top (no extra top gap) */
     .secondary-nav{position:sticky;top:0;z-index:1030}
@@ -55,6 +55,15 @@
     .portfolio-item:hover .overlay{background:rgba(0,0,0,0.64);opacity:1}
     /* B5 用のアスペクト比（88:125 ≒ 176mm:250mm） */
     .ratio-b5{aspect-ratio:88/125}
+
+    /* Compact/contact form styles */
+    .form-compact .form-label.small{color:rgba(255,255,255,0.72);font-size:.85rem}
+    .form-compact .form-control{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);color:inherit;padding:.4rem .5rem}
+    .form-compact .form-control:focus{box-shadow:none;border-color:rgba(102,178,255,0.6)}
+    .form-compact .btn-sm{padding:.32rem .6rem;border-radius:.375rem}
+    @media (max-width:767.98px){
+      .form-compact .form-control{padding:.45rem .6rem}
+    }
     /* 同人誌スライダー */
     /* Scroll-snap slider: allow horizontal scroll with a visible peek of next item */
     .doujin-slider-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 1rem;padding-right:2rem;scrollbar-width:none;-ms-overflow-style:none}
@@ -92,10 +101,11 @@
     /* Prevent anchored headings from being hidden under sticky navs */
     :target{scroll-margin-top:calc(var(--main-nav-height,56px) + 8px)}
     h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]{scroll-margin-top:calc(var(--main-nav-height,56px) + 8px)}
+    /* (backdrop removed) */
   </style>
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark" style="margin-bottom:4px;">
     <div class="container">
       <a class="navbar-brand" href="{% url 'post_list' %}">ブログ</a>
       <div class="collapse navbar-collapse">

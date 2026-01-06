@@ -67,7 +67,7 @@ def index(request):
         works = portfolio_items[:4]
     # 同人誌（Doujinshi）を取得
     from .models import Doujinshi
-    doujin_qs = Doujinshi.objects.order_by('-created')[:8]
+    doujin_qs = Doujinshi.objects.order_by('-created')
     doujins = []
     if doujin_qs.exists():
         for d in doujin_qs:
