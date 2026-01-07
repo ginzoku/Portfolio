@@ -1,5 +1,7 @@
 from django.db import models
 from django.conf import settings
+from django.contrib.contenttypes.models import ContentType
+from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 
 
 class Post(models.Model):
@@ -12,7 +14,7 @@ class Post(models.Model):
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['-created']
+        ordering = ['created']
 
     def __str__(self):
         return self.title
@@ -28,9 +30,9 @@ class Tag(models.Model):
 class Portfolio(models.Model):
     title = models.CharField(max_length=200)
     image = models.ImageField(upload_to='portfolio/', blank=True, null=True)
-    link = models.URLField('外部リンク', max_length=500, blank=True)
     summary = models.TextField(blank=True)
     created = models.DateTimeField(auto_now_add=True)
+    links = GenericRelation('ExternalLink', related_query_name='portfolio')
 
     class Meta:
         ordering = ['-created']
@@ -61,6 +63,7 @@ class Profile(models.Model):
     bio = models.TextField('自己紹介', blank=True)
     avatar = models.ImageField('アバター', upload_to='avatars/', blank=True, null=True)
     updated = models.DateTimeField(auto_now=True)
+    links = GenericRelation('ExternalLink', related_query_name='profile')
 
     class Meta:
         verbose_name = 'プロフィール'
@@ -73,9 +76,9 @@ class Profile(models.Model):
 class Doujinshi(models.Model):
     title = models.CharField('タイトル', max_length=200)
     cover = models.ImageField('表紙画像', upload_to='doujin/', blank=True, null=True)
-    link = models.URLField('外部リンク', max_length=500, blank=True)
     summary = models.TextField('説明', blank=True)
     created = models.DateTimeField(auto_now_add=True)
+    links = GenericRelation('ExternalLink', related_query_name='doujin')
 
     class Meta:
         verbose_name = '同人誌'
@@ -84,3 +87,22 @@ class Doujinshi(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class ExternalLink(models.Model):
+    """汎用外部リンク：任意のモデル（Portfolio / Doujinshi など）に複数追加できる"""
+    title = models.CharField('ボタンテキスト', max_length=120)
+    url = models.URLField('URL', max_length=800)
+    created = models.DateTimeField(auto_now_add=True)
+    position = models.PositiveIntegerField('順序', default=0)
+
+    # Generic FK
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
+    object_id = models.PositiveIntegerField()
+    content_object = GenericForeignKey('content_type', 'object_id')
+
+    class Meta:
+        ordering = ['position', '-created']
+
+    def __str__(self):
+        return f"{self.title} -> {self.url}"

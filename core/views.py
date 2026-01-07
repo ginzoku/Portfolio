@@ -4,6 +4,7 @@ from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
 from django.db import models
+import json
 from .models import Post
 
 
@@ -39,16 +40,25 @@ def index(request):
     profile_obj = Profile.objects.first()
     if profile_obj:
         avatar = profile_obj.avatar.url if profile_obj.avatar else ''
-        profile = {'name': profile_obj.name or 'あなたの名前', 'bio': profile_obj.bio or 'ここに簡単なプロフィール文を入れてください。', 'avatar': avatar}
+        # collect profile links
+        profile_links = []
+        for l in profile_obj.links.all():
+            profile_links.append({'title': l.title, 'url': l.url})
+        profile = {'name': profile_obj.name or 'あなたの名前', 'bio': profile_obj.bio or 'ここに簡単なプロフィール文を入れてください。', 'avatar': avatar, 'links': profile_links}
     else:
-        profile = {'name': 'あなたの名前', 'bio': 'ここに簡単なプロフィール文を入れてください。', 'avatar': 'https://via.placeholder.com/160?text=Avatar'}
+        profile = {'name': 'あなたの名前', 'bio': 'ここに簡単なプロフィール文を入れてください。', 'avatar': 'https://via.placeholder.com/160?text=Avatar', 'links': []}
 
     portfolio_qs = Portfolio.objects.order_by('-created')[:8]
     portfolio_items = []
     if portfolio_qs.exists():
         for p in portfolio_qs:
             img = p.image.url if p.image else ''
-            portfolio_items.append({'title': p.title, 'image': img, 'summary': p.summary, 'link': p.link or ''})
+            # build links JSON from ExternalLink inlines
+            links = []
+            for l in p.links.all():
+                links.append({'title': l.title, 'url': l.url})
+            links_json = json.dumps(links, ensure_ascii=False)
+            portfolio_items.append({'title': p.title, 'image': img, 'summary': p.summary, 'links': links_json})
     else:
         portfolio_items = [
             {'title': '作品 A', 'image': 'https://via.placeholder.com/600x400?text=作品+A'},
@@ -72,7 +82,11 @@ def index(request):
     if doujin_qs.exists():
         for d in doujin_qs:
             img = d.cover.url if d.cover else ''
-            doujins.append({'title': d.title, 'cover': img, 'summary': d.summary, 'link': d.link or ''})
+            links = []
+            for l in d.links.all():
+                links.append({'title': l.title, 'url': l.url})
+            links_json = json.dumps(links, ensure_ascii=False)
+            doujins.append({'title': d.title, 'cover': img, 'summary': d.summary, 'links': links_json})
     else:
         doujins = []
     return render(request, 'core/index.html', {'profile': profile, 'portfolio_items': portfolio_items, 'works': works, 'doujins': doujins})

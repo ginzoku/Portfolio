@@ -235,5 +235,127 @@
       if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDoujinSnap); else initDoujinSnap();
     })();
   </script>
+  <script>
+    // Modal viewer for portfolio / doujin items (pinch-in animation)
+    (function(){
+        function initMediaModal(){
+        const modal = document.createElement('div');
+        modal.id = 'mediaModal';
+        modal.className = 'media-modal';
+        modal.innerHTML = `
+          <div class="media-backdrop" data-close>
+            <div class="media-sheet" role="dialog" aria-modal="true">
+                <button class="media-close" aria-label="閉じる">×</button>
+                <div class="media-content">
+                  <img class="media-image" alt="">
+                  <div class="media-meta">
+                    <h4 class="media-title"></h4>
+                    <p class="media-summary"></p>
+                    <div class="media-actions" style="margin-top:.5rem"></div>
+                  </div>
+                </div>
+              </div>
+          </div>`;
+        document.body.appendChild(modal);
+
+        const openers = document.querySelectorAll('.open-modal');
+        function open(e){
+          e.preventDefault();
+          const t = e.currentTarget;
+          const img = t.dataset.image || '';
+          const title = t.dataset.title || '';
+          const summary = t.dataset.summary || '';
+          const mm = document.getElementById('mediaModal');
+          mm.querySelector('.media-image').src = img;
+          mm.querySelector('.media-image').alt = title;
+          mm.querySelector('.media-title').textContent = title;
+          mm.querySelector('.media-summary').innerHTML = summary.replace(/\n/g,'<br>');
+          const actions = mm.querySelector('.media-actions');
+          // clear previous actions
+          actions.innerHTML = '';
+          const linksJson = t.dataset.links || '[]';
+          let linksArr = [];
+          try{
+            linksArr = JSON.parse(linksJson);
+          }catch(err){
+            // try relaxed unescape of common escapes (backslashes from escapejs)
+            try{
+              const relaxed = linksJson.replace(/\\"/g,'"').replace(/\\'/g,"'").replace(/&quot;/g,'"');
+              linksArr = JSON.parse(relaxed);
+            }catch(err2){
+              try{
+                // last resort: evaluate as JavaScript literal (very restricted)
+                linksArr = Function('return ' + linksJson)();
+              }catch(err3){
+                linksArr = [];
+                console.warn('media modal: failed to parse data-links', err3, linksJson);
+              }
+            }
+          }
+          if(Array.isArray(linksArr) && linksArr.length){
+            linksArr.forEach(li => {
+              try{
+                const a = document.createElement('a');
+                a.className = 'media-visit btn btn-outline-light btn-sm me-2';
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.href = li.url || '#';
+                a.textContent = li.title || li.url || '外部リンク';
+                actions.appendChild(a);
+              }catch(_){ /* ignore malformed entries */ }
+            });
+          } else {
+            // no links: nothing to show
+          }
+          mm.classList.add('open');
+          // focus close button for accessibility
+          mm.querySelector('.media-close').focus();
+        }
+        function close(){
+          const mm = document.getElementById('mediaModal');
+          if(!mm) return;
+          mm.classList.remove('open');
+          mm.querySelector('.media-image').src = '';
+        }
+        openers.forEach(o => o.addEventListener('click', open));
+        document.addEventListener('click', function(e){
+          if(!e.target) return;
+          const closeAttr = e.target.closest && e.target.closest('[data-close]');
+          if(closeAttr) close();
+        });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ close(); } });
+        // close button
+        document.addEventListener('click', function(e){
+          if(e.target.classList && e.target.classList.contains('media-close')) close();
+        });
+      }
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', initMediaModal); else initMediaModal();
+    })();
+  </script>
+  <style>
+    /* Media modal styles */
+    .media-modal{position:fixed;inset:0;display:none;z-index:2000}
+    .media-modal.open{display:block}
+    .media-backdrop{position:absolute;inset:0;background:rgba(30,30,30,0.85);display:flex;align-items:center;justify-content:center;padding:1.25rem}
+    .media-sheet{width:min(1100px,98%);max-height:97vh;background:rgba(20,20,20,0.98);border-radius:.5rem;overflow:hidden;transform:scale(.86);opacity:0;animation:pinchIn .28s cubic-bezier(.2,.9,.3,1) forwards;display:flex;flex-direction:column}
+    .media-close{position:absolute;right:.5rem;top:.35rem;background:transparent;border:none;color:#fff;font-size:1.25rem}
+    .media-content{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:1rem;padding-bottom:1rem}
+    /* Image preserves aspect ratio and is constrained so meta stays visible */
+    .media-image{max-width:100%;width:auto;height:auto;object-fit:contain;background:#111;max-height:calc(88vh - 160px);margin:0.5rem auto 0;display:block}
+    /* Meta area stays visible below image; if long, it will scroll internally */
+    .media-meta{padding:0.9rem 1.25rem;color:rgba(255,255,255,0.92);overflow:auto;max-height:200px}
+    .media-title{margin:0 0 .25rem 0;font-size:1.05rem}
+    .media-summary{margin:0;color:rgba(255,255,255,0.8);font-size:.95rem;white-space:normal}
+    .media-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+    @keyframes pinchIn{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+    @media (max-width:576px){
+      .media-sheet{width:100%;height:100%;border-radius:0;max-height:100vh}
+      .media-image{max-height:70vh}
+    }
+    /* social icon buttons under profile */
+    .social-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.04);color:#fff;margin-right:.4rem;text-decoration:none}
+    .social-btn svg{width:18px;height:18px}
+    .social-btn:hover{background:rgba(255,255,255,0.09);color:#66b2ff}
+  </style>
 </body>
 </html>
