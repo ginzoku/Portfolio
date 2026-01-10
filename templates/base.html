@@ -51,7 +51,8 @@
       color:#fff;background:rgba(0,0,0,0);opacity:0;transition:background .18s ease,opacity .18s ease;
       text-align:center
     }
-    .portfolio-item .overlay .summary{max-height:100%;overflow:auto}
+    /* overlay 内の要約を廃止し、中央にアイコン表示するためのスタイル */
+    .portfolio-item .overlay svg{width:36px;height:36px;display:block;color:#fff;fill:currentColor;opacity:0.95}
     .portfolio-item:hover .overlay{background:rgba(0,0,0,0.64);opacity:1}
     /* B5 用のアスペクト比（88:125 ≒ 176mm:250mm） */
     .ratio-b5{aspect-ratio:88/125}

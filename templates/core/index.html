@@ -48,10 +48,15 @@
                 {% if item.image %}
                 <img src="{{ item.image }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;">
                 {% comment %} Open modal instead of navigating {% endcomment %}
-                <a href="#" class="overlay open-modal" data-image="{{ item.image }}" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></a>
+                <a href="#" class="overlay open-modal" data-image="{{ item.image }}" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'>
+                  <!-- Magnifier icon centered in the semi-transparent overlay -->
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm8.5 17.5-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                </a>
               {% else %}
                 <img src="https://picsum.photos/seed/portfolio{{ forloop.counter }}/600/600" alt="仮画像" style="width:100%;height:100%;object-fit:cover;">
-                <a href="#" class="overlay open-modal" data-image="https://picsum.photos/seed/portfolio{{ forloop.counter }}/600/600" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></a>
+                <a href="#" class="overlay open-modal" data-image="https://picsum.photos/seed/portfolio{{ forloop.counter }}/600/600" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm8.5 17.5-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                </a>
               {% endif %}
                 </div>
             <div class="card-body py-2 text-center">
@@ -75,10 +80,14 @@
                   {% if item.cover %}
                     <img src="{{ item.cover }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;">
                     {% comment %} Open modal instead of navigating {% endcomment %}
-                    <a href="#" class="overlay open-modal" data-image="{{ item.cover }}" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></a>
+                    <a href="#" class="overlay open-modal" data-image="{{ item.cover }}" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm8.5 17.5-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    </a>
                   {% else %}
                     <img src="https://picsum.photos/seed/doujin{{ forloop.counter }}/440/625" alt="仮表紙" style="width:100%;height:100%;object-fit:cover;">
-                    <a href="#" class="overlay open-modal" data-image="https://picsum.photos/seed/doujin{{ forloop.counter }}/440/625" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'><div class="summary small">{{ item.summary|default:''|linebreaksbr }}</div></a>
+                    <a href="#" class="overlay open-modal" data-image="https://picsum.photos/seed/doujin{{ forloop.counter }}/440/625" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm8.5 17.5-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    </a>
                   {% endif %}
                 </div>
                 <div class="card-body py-2 text-center small">
