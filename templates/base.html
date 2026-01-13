@@ -53,6 +53,8 @@
     }
     /* overlay 内の要約を廃止し、中央にアイコン表示するためのスタイル */
     .portfolio-item .overlay svg{width:36px;height:36px;display:block;color:#fff;fill:currentColor;opacity:0.95}
+    /* Make any image inside an opener show pointer cursor to indicate clickability */
+    .open-modal > img{cursor:pointer}
     .portfolio-item:hover .overlay{background:rgba(0,0,0,0.64);opacity:1}
     /* B5 用のアスペクト比（88:125 ≒ 176mm:250mm） */
     .ratio-b5{aspect-ratio:88/125}
@@ -319,10 +321,18 @@
           mm.querySelector('.media-image').src = '';
         }
         openers.forEach(o => o.addEventListener('click', open));
+        // Close when clicking the backdrop (outside .media-sheet).
+        // Ignore clicks inside the sheet so clicking the enlarged image won't close the modal.
         document.addEventListener('click', function(e){
           if(!e.target) return;
-          const closeAttr = e.target.closest && e.target.closest('[data-close]');
-          if(closeAttr) close();
+          const mm = document.getElementById('mediaModal');
+          if(!mm) return;
+          const backdrop = mm.querySelector('.media-backdrop');
+          if(!backdrop) return;
+          // If click occurred inside the sheet, do nothing
+          if(e.target.closest && e.target.closest('.media-sheet')) return;
+          // If click is on the backdrop (or its children outside the sheet), close
+          if(e.target === backdrop || backdrop.contains(e.target)) close();
         });
         document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ close(); } });
         // close button

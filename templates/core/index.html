@@ -115,14 +115,22 @@
             <div class="row g-0 align-items-center">
               <div class="col-12 col-md-4">
                 {% if item.image %}
-                  <img src="{{ item.image }}" alt="{{ item.title|default:'作品画像' }}" style="width:100%;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem;">
+                  <a href="#" class="open-modal" data-image="{{ item.image }}" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'>
+                    <img src="{{ item.image }}" alt="{{ item.title|default:'作品画像' }}" style="width:100%;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem;">
+                  </a>
                 {% else %}
-                  <img src="https://picsum.photos/seed/work{{ forloop.counter }}/600/400" alt="仮画像" style="width:100%;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem;">
+                  <a href="#" class="open-modal" data-image="https://picsum.photos/seed/work{{ forloop.counter }}/600/400" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'>
+                    <img src="https://picsum.photos/seed/work{{ forloop.counter }}/600/400" alt="仮画像" style="width:100%;object-fit:cover;border-top-left-radius:.25rem;border-bottom-left-radius:.25rem;">
+                  </a>
                 {% endif %}
               </div>
               <div class="col-12 col-md-8">
                 <div class="card-body py-3">
-                  <h5 class="card-title mb-1">{{ item.title|default:'作品タイトル' }}</h5>
+                  {% if item.image %}
+                    <h5 class="card-title mb-1"><a href="#" class="stretched-link open-modal text-decoration-none text-reset" data-image="{{ item.image }}" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'>{{ item.title|default:'作品タイトル' }}</a></h5>
+                  {% else %}
+                    <h5 class="card-title mb-1"><a href="#" class="stretched-link open-modal text-decoration-none text-reset" data-image="https://picsum.photos/seed/work{{ forloop.counter }}/600/400" data-title="{{ item.title }}" data-summary="{{ item.summary|default:''|escapejs }}" data-links='{{ item.links|default:"[]"|safe }}'>{{ item.title|default:'作品タイトル' }}</a></h5>
+                  {% endif %}
                   <p class="card-text text-muted small mb-0">{{ item.summary|default:'作品の簡単な説明が入ります。'|linebreaksbr }}</p>
                 </div>
               </div>
